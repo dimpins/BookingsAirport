@@ -1,0 +1,24 @@
+spring:
+  config:
+    import: optional:file:./.env[.properties]
+  main:
+    web-application-type: none
+  flyway:
+    placeholders:
+      demo: ${DEMO_ENABLED:false}
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:${POSTGRES_PORT:5432}/${POSTGRES_DB:booking}?logServerErrorDetail=false
+    username: ${POSTGRES_USER:booking}
+    password: ${POSTGRES_PASSWORD:}
+    hikari:
+      maximum-pool-size: 3
+      minimum-idle: 1
+      connection-timeout: 8000
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+logging:
+  level:
+    org.hibernate.engine.jdbc.spi.SqlExceptionHelper: OFF
+    org.hibernate.orm.jdbc.error: OFF
